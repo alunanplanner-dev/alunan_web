@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunan | The Art of Refined Celebrations</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&family=Arimo:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- DESIGN TOKENS --- */
+        :root {
+            --color-bg: #ffffff;           /* Clean White */
+            --color-surface: #fdf7f9;      /* Soft Berry/Blush Tint for Cards */
+            --color-text: #2d2d2d;         /* Deep Charcoal */
+            --color-text-light: #6b6b6b;   /* Muted Grey */
+            --color-accent: #9A1647;       /* Deep Berry / Magenta */
+            --color-accent-hover: #C23065; /* Lighter Berry */
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --font-ui: 'Arimo', sans-serif;
+            
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; line-height: 1.2; }
+        p { font-size: 1.1rem; color: var(--color-text-light); margin-bottom: 1.5rem; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        
+        .section-tag {
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            display: block;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 2rem 5%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(154, 22, 71, 0.98); /* Deep Berry Solid Header */
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .logo { display: flex; align-items: center; transition: var(--transition-smooth); }
+        .logo img { height: 80px; width: auto; object-fit: contain; transition: var(--transition-smooth); border-radius: 2px; }
+        nav.scrolled .logo img { height: 60px; }
+        
+        .nav-links { display: flex; gap: 3rem; align-items: center; }
+        .nav-links a { 
+            font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 0.1em; 
+            text-transform: uppercase; color: var(--color-surface); font-weight: 600;
+        }
+        nav.scrolled .nav-links a { color: #ffffff; }
+        .nav-links a:hover { color: var(--color-accent); }
+        nav.scrolled .nav-links a:hover { color: var(--color-surface); opacity: 0.8; }
+        
+        .cta-btn {
+            border: 1px solid var(--color-surface); padding: 0.8rem 2rem; border-radius: 2px;
+        }
+        nav.scrolled .cta-btn { border-color: #ffffff; color: #ffffff; }
+        nav.scrolled .cta-btn:hover { background: #ffffff; color: var(--color-accent); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: var(--color-surface); padding: 0 5%;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%); z-index: -1;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -2;
+            object-position: center 30%; 
+        }
+        .hero h1 { font-size: clamp(4rem, 8vw, 7rem); margin-bottom: 1rem; animation: fadeUp 1.2s ease forwards; opacity: 0; }
+        .hero p { font-family: var(--font-serif); font-style: italic; font-size: 1.5rem; color: #e8e3d9; animation: fadeUp 1.2s ease 0.3s forwards; opacity: 0; }
+
+        /* --- OUR STORY --- */
+        .story-section { padding: 10rem 5%; background-color: var(--color-surface); }
+        .story-content { max-width: 900px; margin: 0 auto; text-align: center; }
+        .story-content h2 { font-size: 3.5rem; margin-bottom: 2rem; }
+        .story-content p { font-size: 1.1rem; color: var(--color-text-light); margin-bottom: 2rem; }
+
+        /* --- THE ALUNAN WAY (PHILOSOPHY) --- */
+        .philosophy { padding: 10rem 5%; max-width: 1400px; margin: 0 auto; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .text-block h2 { font-size: 3.5rem; margin-bottom: 2rem; }
+        
+        .image-reveal { width: 100%; height: 600px; overflow: hidden; position: relative; }
+        .image-reveal img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s ease; }
+        .image-reveal:hover img { transform: scale(1.05); }
+        
+        .list-elegant { list-style: none; margin-top: 3rem; border-top: 1px solid rgba(154, 22, 71, 0.3); padding-top: 2rem; }
+        .list-elegant li { margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; }
+        .list-elegant i { color: var(--color-accent); margin-top: 0.4rem; font-size: 0.9rem; }
+        .list-elegant strong { color: var(--color-text); font-family: var(--font-ui); display: block; margin-bottom: 0.2rem; }
+
+        /* --- COMPARISON SECTION --- */
+        .comparison-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; margin-top: 3rem; max-width: 1200px; margin-inline: auto; }
+        .comparison-item { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: stretch; padding-bottom: 3rem; border-bottom: 1px solid rgba(154, 22, 71, 0.2); }
+        
+        .comp-card { background: var(--color-bg); border: 1px solid rgba(154, 22, 71, 0.1); display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+        .comp-card.with-alunan { background: var(--color-surface); border-color: rgba(154, 22, 71, 0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+        
+        .comp-image-placeholder { width: 100%; height: 250px; background-color: #eadddf; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #8c8c8c; font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+        .comp-card.with-alunan .comp-image-placeholder { background-color: #fdf7f9; color: var(--color-accent); border-bottom: 1px solid rgba(154, 22, 71, 0.2); }
+        
+        .comp-text-box { padding: 2rem; flex-grow: 1; }
+        .comp-without h4 { font-family: var(--font-ui); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: #8c8c8c; margin-bottom: 1rem; }
+        .comp-with h4 { font-family: var(--font-ui); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); margin-bottom: 1rem; }
+
+        /* --- TEAM SECTION WITH IMAGE PLACEHOLDERS --- */
+        .team-section { padding: 8rem 5%; background-color: var(--color-bg); }
+        .team-header { text-align: center; margin-bottom: 4rem; max-width: 800px; margin-inline: auto; }
+        .team-header h2 { font-size: 3.5rem; margin-bottom: 1.5rem; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+        .team-role { background: var(--color-surface); border: 1px solid rgba(154, 22, 71, 0.2); transition: var(--transition-smooth); display: flex; flex-direction: column; overflow: hidden;}
+        .team-role:hover { border-color: var(--color-accent); box-shadow: 0 10px 30px rgba(0,0,0,0.05); transform: translateY(-5px); }
+        .team-image-placeholder { width: 100%; height: 200px; background-color: #f2e8eb; display: flex; align-items: center; justify-content: center; color: #b39aa3; font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid rgba(154, 22, 71, 0.1); position: relative; }
+        .team-image-placeholder i { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; text-align: center; }
+        .team-content-box { padding: 2.5rem; }
+        .team-role h4 { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 1rem; color: var(--color-accent); }
+        .team-role p { font-size: 0.95rem; margin: 0; }
+
+        /* --- PORTFOLIO / VENUES --- */
+        .portfolio { padding: 8rem 5%; background-color: var(--color-bg); }
+        .portfolio-header { text-align: center; margin-bottom: 6rem; max-width: 800px; margin-inline: auto; }
+        .portfolio-header h2 { font-size: 3.5rem; }
+        
+        .venue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+        .venue-card { background: var(--color-surface); border: 1px solid rgba(154, 22, 71, 0.1); transition: var(--transition-smooth); display: flex; flex-direction: column; overflow: hidden; }
+        .venue-card:hover { border-color: var(--color-accent); box-shadow: 0 10px 30px rgba(0,0,0,0.05); transform: translateY(-5px); }
+        .venue-card img { width: 100%; height: 350px; object-fit: cover; }
+        .venue-info { padding: 3.5rem 2.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .venue-info h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--color-text); }
+        .venue-info p { color: var(--color-text-light); font-size: 1rem; margin-bottom: 2.5rem; flex-grow: 1; line-height: 1.8; }
+        .discover-link { font-family: var(--font-ui); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-accent); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid rgba(154, 22, 71, 0.2); transition: var(--transition-smooth); }
+        .discover-link:hover { color: var(--color-text); padding-left: 10px; }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials { padding: 8rem 5%; background-color: #faf4f6; border-top: 1px solid rgba(154, 22, 71, 0.1); border-bottom: 1px solid rgba(154, 22, 71, 0.1); }
+        .testi-header { text-align: center; margin-bottom: 4rem; }
+        .testi-header h2 { font-size: 3.5rem; }
+        .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .testi-card { padding: 3rem; background: var(--color-bg); border: 1px solid rgba(154, 22, 71, 0.1); position: relative; }
+        .testi-card i.fa-quote-left { font-size: 2rem; color: rgba(154, 22, 71, 0.15); position: absolute; top: 2.5rem; left: 2.5rem; }
+        .testi-content { position: relative; z-index: 1; margin-top: 1rem; }
+        .stars { color: var(--color-accent); margin-bottom: 1rem; font-size: 0.9rem; letter-spacing: 2px; }
+        .testi-text { font-style: italic; margin-bottom: 1.5rem; color: var(--color-text); }
+        .testi-author { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+
+        /* --- INSIGHTS / BLOG --- */
+        .insights { padding: 8rem 5%; background-color: var(--color-surface); }
+        .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; max-width: 1400px; margin: 0 auto; }
+        .insight-card { background: var(--color-bg); border: 1px solid rgba(154, 22, 71, 0.1); transition: var(--transition-smooth); display: flex; flex-direction: column; overflow: hidden; }
+        .insight-card:hover { border-color: var(--color-accent); box-shadow: 0 10px 30px rgba(0,0,0,0.05); transform: translateY(-5px); }
+        .insight-img { width: 100%; height: 250px; object-fit: cover; }
+        .insight-content { padding: 2.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .insight-meta { font-family: var(--font-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); margin-bottom: 1rem; }
+        .insight-content h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--color-text); }
+        .insight-content p { font-size: 0.95rem; color: var(--color-text-light); margin-bottom: 2rem; flex-grow: 1; }
+
+        /* --- INQUIRY FORM (LET'S TALK) --- */
+        .inquiry { padding: 10rem 5%; max-width: 1000px; margin: 0 auto; }
+        .form-container { background: var(--color-surface); padding: 5rem; border: 1px solid rgba(154, 22, 71, 0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.02); }
+        .form-container h2 { text-align: center; font-size: 3rem; margin-bottom: 1rem; }
+        .form-container > p { text-align: center; margin-bottom: 4rem; }
+        
+        .form-group { position: relative; margin-bottom: 3rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 1rem 0; background: transparent;
+            border: none; border-bottom: 1px solid #ddd;
+            font-family: var(--font-sans); font-size: 1.1rem; color: var(--color-text);
+            transition: var(--transition-smooth); resize: none;
+        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-bottom-color: var(--color-accent); }
+        .form-group label {
+            position: absolute; top: 1rem; left: 0; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-light); transition: var(--transition-smooth); pointer-events: none;
+        }
+        .form-group input:focus ~ label, .form-group input:valid ~ label,
+        .form-group textarea:focus ~ label, .form-group textarea:valid ~ label {
+            top: -1.2rem; font-size: 0.7rem; color: var(--color-accent);
+        }
+        
+        .submit-btn {
+            background: var(--color-text); color: var(--color-surface); width: 100%;
+            padding: 1.5rem; border: none; font-family: var(--font-ui); font-size: 0.9rem;
+            letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: var(--transition-smooth); margin-top: 1rem;
+        }
+        .submit-btn:hover { background: var(--color-accent); }
+
+        /* --- FOOTER & FLOATING WHATSAPP --- */
+        footer { background: #5c0b29; color: var(--color-surface); padding: 6rem 5% 3rem; text-align: center; }
+        .footer-logo { font-family: var(--font-serif); font-size: 2.5rem; font-style: italic; margin-bottom: 2rem; display: block; }
+        .footer-links { margin-bottom: 3rem; display: flex; justify-content: center; gap: 3rem; }
+        .footer-links a { font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: #eadddf; }
+        .footer-links a:hover { color: #ffffff; }
+        
+        .footer-info-bar { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 3rem; margin-bottom: 3rem; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+        .footer-info-item { display: flex; align-items: center; gap: 1rem; color: #f2e8eb; font-family: var(--font-ui); font-size: 0.9rem; letter-spacing: 0.05em; }
+        .footer-info-item i { color: #fdf7f9; font-size: 1.2rem; opacity: 0.8; }
+
+        .copyright { color: #eadddf; font-size: 0.8rem; font-family: var(--font-ui); letter-spacing: 0.1em; opacity: 0.6; }
+
+        .wa-float {
+            position: fixed; bottom: 40px; right: 40px; background-color: #25d366; color: #FFF;
+            width: 65px; height: 65px; border-radius: 50px; text-align: center; font-size: 32px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); z-index: 1000; display: flex; align-items: center; justify-content: center;
+            transition: var(--transition-smooth); text-decoration: none;
+        }
+        .wa-float:hover { transform: scale(1.1) translateY(-5px); color: #fff; box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .grid-2, .comparison-item { grid-template-columns: 1fr; gap: 4rem; }
+            .venue-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 4rem; }
+            .form-container { padding: 3rem 2rem; }
+            .comparison-item { gap: 1.5rem; }
+            .footer-info-bar { gap: 2rem; flex-direction: column; align-items: center; }
+            .wa-float { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 28px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .venue-grid { grid-template-columns: 1fr; }
+            .philosophy { padding: 6rem 5%; }
+            .text-block h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <img src="alunan wedding planner.jpg" alt="Alunan Logo">
+        </a>
+        <div class="nav-links">
+            <a href="#story">Our Story</a>
+            <a href="#philosophy">Why Us</a>
+            <a href="#portfolio">Portfolios</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#insights">Insights</a>
+            <a href="#contact" class="cta-btn">Let's Talk</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop" alt="Emotional Wedding Moment" class="hero-bg">
+        <h1>Orchestrating Dreams</h1>
+        <p>The Art of Refined Celebrations</p>
+    </header>
+
+    <!-- OUR STORY -->
+    <section id="story" class="story-section">
+        <div class="story-content">
+            <span class="section-tag">Our Heritage</span>
+            <h2>Crafting Exceptional Weddings Since 2013</h2>
+            <p>Founded by Miftah Farid, Alunan Wedding Planner began with a distinct vision: to transform complex logistics into seamless elegance. From the grandeur of the most luxurious 5-star hotels in Yogyakarta, to the historic charm of elegant heritage outdoor venues, our expertise spans the most iconic and demanding locations.</p>
+            <p>Whether orchestrating a grand-scale celebration at prestigious convention halls or curating a bespoke intimate gathering at exclusive private estates, we provide couples with a flawless planning journey. We believe in absolute transparency, flexibility in budget, and the freedom to curate a celebration that is undeniably yours.</p>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY / WHY US -->
+    <section id="philosophy" class="philosophy">
+        <div class="grid-2" style="margin-bottom: 8rem;">
+            <div class="text-block">
+                <span class="section-tag">Philosophy</span>
+                <h2>Beyond the Logistics</h2>
+                <p>We believe true luxury is invisible. It is the absence of friction, the quiet handling of complexities, and the preservation of your peace of mind.</p>
+                <p>While standard packages focus purely on the event day, Alunan is dedicated to the entire lifecycle of your celebration.</p>
+                
+                <ul class="list-elegant">
+                    <li>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <div>
+                            <strong>Pre-Event Preparation</strong>
+                            <p>We begin months in advance with comprehensive meetings and detailed venue surveys. By H-1, our dedicated team is on-site managing loading and setup, ensuring all vendors are ready and venue regulations are met.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div>
+                            <strong>Seamless Orchestration</strong>
+                            <p>On your big day, our magical team manages every detail—from time-keeping and bride/groom assistance, to vendor coordination and guest flow. We anticipate and mitigate risks so you can immerse yourself fully in the celebration.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="image-reveal">
+                <!-- Foto asli dari pengguna disisipkan di sini -->
+                <img src="DSC03477.jpg" alt="Alunan Wedding Planner - Grand Celebration Setup">
+            </div>
+        </div>
+
+        <div class="text-block" style="text-align: center; margin-bottom: 4rem;">
+            <span class="section-tag">The Alunan Difference</span>
+            <h2>Why Choose Us?</h2>
+            <p style="max-width: 800px; margin: 0 auto;">Our philosophy goes beyond words. Here is the concrete difference you will experience when orchestrating your dream celebration with the Alunan team versus planning it on your own.</p>
+        </div>
+        
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <div class="comp-card comp-without">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "Without Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>Without Alunan</h4>
+                        <p><strong>Vendor Exhaustion:</strong> Planning yourself means navigating an endless sea of vendors. Researching, comparing prices, and verifying quality drains your valuable time.</p>
+                    </div>
+                </div>
+                <div class="comp-card comp-with with-alunan">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "With Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>With Alunan</h4>
+                        <p><strong>Curated Network:</strong> We leverage our extensive, trusted network to provide recommendations tailored precisely to your concept and budget, eliminating the guesswork.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div class="comp-card comp-without">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "Without Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>Without Alunan</h4>
+                        <p><strong>Budget Ambiguity:</strong> Managing the budget alone often leads to confusion, hidden fees, and unexpected cost increases during detailed vendor calculations.</p>
+                    </div>
+                </div>
+                <div class="comp-card comp-with with-alunan">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "With Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>With Alunan</h4>
+                        <p><strong>Absolute Transparency:</strong> We engineer a clear, transparent, and flexible budget plan from day one, breaking down all necessities so you are never caught off guard.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div class="comp-card comp-without">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "Without Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>Without Alunan</h4>
+                        <p><strong>Cultural Friction:</strong> Balancing your modern dream concept with strong traditional family values can cause stress and tension when time is already limited.</p>
+                    </div>
+                </div>
+                <div class="comp-card comp-with with-alunan">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "With Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>With Alunan</h4>
+                        <p><strong>Diplomatic Harmony:</strong> We act as a graceful bridge between you and your family, facilitating meetings to align expectations so everyone feels honored and heard.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div class="comp-card comp-without">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "Without Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>Without Alunan</h4>
+                        <p><strong>Timeline Chaos:</strong> Managing the intricate rundown and technical details on the big day easily leads to miscommunications and forgotten elements.</p>
+                    </div>
+                </div>
+                <div class="comp-card comp-with with-alunan">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "With Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>With Alunan</h4>
+                        <p><strong>Invisible Orchestration:</strong> We take complete ownership of your timeline, agendas, and technicalities. All you need to do is be present and embrace your moment.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="comparison-item">
+                <div class="comp-card comp-without">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "Without Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>Without Alunan</h4>
+                        <p><strong>Guest Discomfort:</strong> It is challenging to perfect venue layouts, space requirements, and seating arrangements without professional architectural insight.</p>
+                    </div>
+                </div>
+                <div class="comp-card comp-with with-alunan">
+                    <div class="comp-image-placeholder">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        Upload "With Alunan" Image
+                    </div>
+                    <div class="comp-text-box">
+                        <h4>With Alunan</h4>
+                        <p><strong>Flawless Hospitality:</strong> We meticulously map guest flow, seating arrangements, and venue spatial dynamics to ensure every guest feels uniquely valued and comfortable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE MAGICAL TEAM -->
+    <section id="team" class="team-section">
+        <div class="team-header">
+            <span class="section-tag">Behind The Magic</span>
+            <h2>Our Magical Team</h2>
+            <p style="color: var(--color-text-light); font-size: 1.1rem;">At the heart of Alunan is a passionate, highly skilled ensemble working seamlessly to ensure every detail is executed with precision. Meet the experts who stand by your side.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Setup Team Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Event Setup & Support</h4>
+                    <p>Present a day before to manage loading, ensure vendor readiness, and enforce venue regulations for a calm pre-wedding atmosphere.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Coordinator Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Coordinator & Time Keeper</h4>
+                    <p>The central conductor communicating with all vendors to ensure every sequence aligns perfectly with your timeline and vision.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Assistant Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Bride & Groom Assistants</h4>
+                    <p>Dedicated personal aides for both the Bride and Groom, managing attire details, essentials, and providing emotional support.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Makeup Team Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Makeup Session Assistant</h4>
+                    <p>Ensures styling schedules remain on track while coordinating the timely readiness of family and the bridal party.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Family Asst Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Family & Committee Assistant</h4>
+                    <p>The vital bridge between you and your loved ones, ensuring family members are informed, prepared, and present at the right moments.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Vendor Asst Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Vendor & Equipment Assistant</h4>
+                    <p>Works closely with external partners to ensure all equipment and technical details are perfectly synchronized with the event flow.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Catering Team Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Catering & Dining Coordinator</h4>
+                    <p>Balances guest attendance with menu availability, swiftly handling any sudden culinary needs to ensure a seamless dining experience.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload MC Support Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>MC Support</h4>
+                    <p>Collaborates intimately with the Master of Ceremony, revisiting every detail to set the perfect tone and atmosphere for your guests.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Reception Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Reception Area Coordinator</h4>
+                    <p>Oversees the guest book and greeter teams, ensuring every attendee receives a warm, orderly, and graceful welcome.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Bridesmaid Team Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Souvenir & Bridesmaid Coordinator</h4>
+                    <p>Manages the bridesmaid entourage and organizes the souvenir distribution, ensuring guests leave with sweet, perfectly presented memories.</p>
+                </div>
+            </div>
+            <div class="team-role">
+                <div class="team-image-placeholder">
+                    <div><i class="fa-solid fa-camera"></i>Upload Transport Team Photo</div>
+                </div>
+                <div class="team-content-box">
+                    <h4>Dedicated Driver & Transport</h4>
+                    <p>Provides precise logistical transport for essential event items and backup mobility for family and staff throughout the celebration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / VENUES -->
+    <section id="portfolio" class="portfolio">
+        <div class="portfolio-header">
+            <span class="section-tag">Case Studies</span>
+            <h2>Iconic Masterpieces</h2>
+            <p>A curated selection of our logistical triumphs within heritage architectures and grand scale venues.</p>
+        </div>
+        
+        <div class="venue-grid">
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2098&auto=format&fit=crop" alt="Hotel Tentrem Event">
+                <div class="venue-info">
+                    <h3>Grand Scale Logistics</h3>
+                    <p>Discover how we navigated the complex requirements of a 1000-guest celebration at Yogyakarta's most luxurious 5-star hotel, ensuring seamless flow and majestic elegance.</p>
+                    <a href="#" class="discover-link">Discover Story <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1997&auto=format&fit=crop" alt="Royal Ambarrukmo Event">
+                <div class="venue-info">
+                    <h3>Heritage Coordination</h3>
+                    <p>Balancing deep cultural traditions with modern luxury. Read the case study of a sacred matrimony held at an elegant outdoor heritage venue.</p>
+                    <a href="#" class="discover-link">Discover Story <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=2070&auto=format&fit=crop" alt="Amanjiwo Event">
+                <div class="venue-info">
+                    <h3>Bespoke Intimacy</h3>
+                    <p>An inside look into a highly exclusive, private estate celebration. See how our invisible orchestration preserved the profound intimacy of the moment.</p>
+                    <a href="#" class="discover-link">Discover Story <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+        <div class="testi-header">
+            <span class="section-tag">Client Voices</span>
+            <h2>Echoes of Perfection</h2>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card">
+                <i class="fa-solid fa-quote-left"></i>
+                <div class="testi-content">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testi-text">"On our wedding day, everything ran smoothly and exactly as planned. The atmosphere, coordination, and overall experience truly exceeded our expectations. The team handled every detail with care and professionalism, allowing us to fully enjoy our special day without any worries. Thank you, Alunan, for making our wedding an unforgettable experience."</p>
+                    <span class="testi-author">M & S — Marriott Hotel Yogyakarta</span>
+                </div>
+            </div>
+            <div class="testi-card">
+                <i class="fa-solid fa-quote-left"></i>
+                <div class="testi-content">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testi-text">"Despite communicating mostly online, they made everything feel so easy, personal, and completely under control. Every detail was thought through. On the day itself, everything ran so smoothly that we could truly relax and enjoy every moment. They don’t just plan a wedding, they create an experience!"</p>
+                    <span class="testi-author">F & A — Royal Ambarukmo Yogyakarta</span>
+                </div>
+            </div>
+            <div class="testi-card">
+                <i class="fa-solid fa-quote-left"></i>
+                <div class="testi-content">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testi-text">"From the beginning of preparations until the big day, we were accompanied patiently and professionally. The team is truly detailed, provides great solutions, and kept us calm. Thanks to their hard work, our event ran smoothly. Highly recommended to anyone looking for the best service."</p>
+                    <span class="testi-author">E & F — Candi Prambanan</span>
+                </div>
+            </div>
+            <div class="testi-card">
+                <i class="fa-solid fa-quote-left"></i>
+                <div class="testi-content">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testi-text">"Kalo bisa aku kasih rating bintang 1000 sih. Grateful for choosing Alunan team as my wedding planner + organizer. Will definitely recommend this to ALL bride-to-be I know! Sukses terus Alunan team ❤️"</p>
+                    <span class="testi-author">G & T — Candi Tirtoraharjo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS / BLOG -->
+    <section id="insights" class="insights">
+        <div class="testi-header">
+            <span class="section-tag">Journal & Insights</span>
+            <h2>Wedding Intelligence</h2>
+            <p style="max-width: 800px; margin: 0 auto; color: var(--color-text-light);">Dive into our curated articles and case studies. We share expert knowledge to help you navigate the complexities of luxury wedding planning.</p>
+        </div>
+        <div class="insight-grid">
+            <div class="insight-card">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=2070&auto=format&fit=crop" class="insight-img" alt="Wedding Planning">
+                <div class="insight-content">
+                    <span class="insight-meta">Expert Guide • Planning</span>
+                    <h3>Navigating Logistics at Heritage Venues</h3>
+                    <p>Discover the unseen challenges of organizing a grand celebration at historic outdoor sites, and how proper timeline management saves the day.</p>
+                    <a href="#" class="discover-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="insight-card">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop" class="insight-img" alt="Wedding Details">
+                <div class="insight-content">
+                    <span class="insight-meta">Case Study • Decor</span>
+                    <h3>Transforming Ballrooms into Enchanted Forests</h3>
+                    <p>A deep dive into our collaboration with top decorators to bring a 1000-guest ballroom vision to life without compromising intimacy.</p>
+                    <a href="#" class="discover-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="insight-card">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1997&auto=format&fit=crop" class="insight-img" alt="Wedding Preparation">
+                <div class="insight-content">
+                    <span class="insight-meta">Tips • Preparation</span>
+                    <h3>Bridging Modern Visions with Traditional Values</h3>
+                    <p>Practical advice on communicating with your family and maintaining cultural harmony while achieving your modern dream wedding.</p>
+                    <a href="#" class="discover-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="insight-card">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop" class="insight-img" alt="Vendor Curation">
+                <div class="insight-content">
+                    <span class="insight-meta">Real Wedding • Guide</span>
+                    <h3>Curating the Perfect Vendor Dream Team</h3>
+                    <p>Learn our secret formula for matching the right decorators, caterers, and entertainers to your unique aesthetic and vision.</p>
+                    <a href="#" class="discover-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY FORM (LET'S TALK) -->
+    <section id="contact" class="inquiry">
+        <div class="form-container">
+            <span class="section-tag" style="text-align: center;">Begin the Dialogue</span>
+            <h2>Let's Talk</h2>
+            <p>Share your vision with us. This form securely sends your details to our team for a personalized, context-aware consultation.</p>
+            
+            <!-- Ganti YOUR_FORM_ID dengan endpoint ID dari Formspree -->
+            <form id="alunanForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="grid-2" style="gap: 2rem; margin-bottom: 0;">
+                    <div class="form-group">
+                        <input type="text" id="name" name="Name" required>
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="whatsapp" name="WhatsApp" required>
+                        <label for="whatsapp">WhatsApp Number</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="date" name="Anticipated Date" required>
+                    <label for="date">Anticipated Date / Season</label>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="vision" name="Vision and Dreams" rows="4" required></textarea>
+                    <label for="vision">Your Vision & Dreams</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#" class="footer-logo">Alunan</a>
+        <div class="footer-links">
+            <a href="#philosophy">The Way</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#insights">Journal & Insights</a>
+        </div>
+        
+        <div class="footer-info-bar">
+            <a href="https://wa.me/6285157264660?text=Halo%20Admin%20Alunan%2C%20kak%20mau%20minta%20price%20list" target="_blank" rel="noopener noreferrer" class="footer-info-item" style="text-decoration: none;">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>+62 851-5726-4660</span>
+            </a>
+            <a href="https://www.instagram.com/alunan_wedding/" target="_blank" rel="noopener noreferrer" class="footer-info-item" style="text-decoration: none;">
+                <i class="fa-brands fa-instagram"></i>
+                <span>@alunan_wedding</span>
+            </a>
+            <a href="https://www.google.com/search?q=alunan+wedding+planner&oq=al&gs_lcrp=EgZjaHJvbWUqDwgAECMYJxjjAhiABBiKBTIPCAAQIxgnGOMCGIAEGIoFMhUIARAuGCcYrwEYxwEYgAQYigUYjgUyDAgCEAAYQxiABBiKBTIGCAMQRRg5MhgIBBAuGEMYrwEYxwEYgAQYigUYmAUYmQUyBggFEEUYPTIGCAYQRRg9MgYIBxBFGD3SAQc2MTJqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8#lrd=0x2e7aff5776493b07:0x72c0d355c25ad854,1,,,," target="_blank" rel="noopener noreferrer" class="footer-info-item" style="text-decoration: none;">
+                <i class="fa-brands fa-google"></i>
+                <span>Rated 4.8/5 from 85 Reviews</span>
+            </a>
+        </div>
+
+        <p class="copyright">&copy; 2026 Alunan Wedding Planner. All rights reserved.</p>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6285157264660?text=Halo%20Admin%20Alunan%2C%20kak%20mau%20minta%20price%20list" class="wa-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Form submission via Formspree (AJAX Seamless)
+        document.getElementById("alunanForm").addEventListener("submit", async function(event) {
+            event.preventDefault(); // Mencegah pindah halaman
+            const btn = document.querySelector('.submit-btn');
+            const originalText = btn.innerText;
+            
+            // UI Feedback saat mengirim
+            btn.innerText = "Sending Inquiry...";
+            btn.style.background = "#9A1647";
+            
+            const formData = new FormData(this);
+            
+            try {
+                const response = await fetch(this.action, {
+                    method: "POST",
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    alert("Thank you! Your inquiry has been securely sent to Alunan team.");
+                    this.reset();
+                    btn.innerText = "Inquiry Sent";
+                } else {
+                    alert("Oops! There was a problem submitting your form. Please contact us via WhatsApp.");
+                    btn.innerText = "Submission Failed";
+                }
+            } catch (error) {
+                alert("Network error. Please contact us via WhatsApp.");
+                btn.innerText = "Submission Failed";
+            }
+            
+            // Kembalikan kondisi tombol setelah 3 detik
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
